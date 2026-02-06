@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Join Jia Sharma - Elite Cricket Analyst with 94% Win Rate & 22K+ Active Members">
+    <title>Jia Sharma | Elite Cricket Analyst</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+    
+    <!-- Particle Canvas -->
+    <canvas id="particle-canvas"></canvas>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <header class="hero-section">
+            
+            <!-- Official Badge -->
+            <div class="logo-area entrance">
+                <i class="fa-brands fa-telegram telegram-logo-top"></i>
+                <span>Official Channel</span>
+            </div>
+            
+            <!-- Profile Card -->
+            <div class="glass-card profile-card entrance">
+                <!-- Avatar -->
+                <div class="avatar-container">
+                    <div class="avatar-ring"></div>
+                    <div class="avatar-ring-inner"></div>
+                    <div class="avatar-wrapper">
+                        <img src="hero_image.jpg" alt="Jia Sharma" class="avatar-img">
+                    </div>
+                    <div class="verified-badge">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                </div>
+
+                <!-- Name -->
+                <div class="name-container">
+                    <h1 class="main-title">Jia <span class="highlight">Sharma</span></h1>
+                </div>
+
+                <!-- Members Count -->
+                <div class="subtitle-container">
+                    <div class="members-count">
+                        <i class="fa-solid fa-users"></i>
+                        <span>22K+ Active Members</span>
+                    </div>
+                </div>
+
+                <!-- Badges -->
+                <div class="badges-container">
+                    <div class="badge badge-elite">
+                        <i class="fa-solid fa-trophy"></i>
+                        Elite Analyst
+                    </div>
+                    <div class="badge badge-live">
+                        Live Updates
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid entrance">
+                <div class="glass-card stat-card tips">
+                    <div class="stat-value" id="tips-counter">25,892</div>
+                    <div class="stat-label">Match Tips</div>
+                </div>
+                <div class="glass-card stat-card winrate">
+                    <div class="stat-value">94%</div>
+                    <div class="stat-label">Win Rate</div>
+                </div>
+                <div class="glass-card stat-card rating">
+                    <div class="stat-value">4.9★</div>
+                    <div class="stat-label">Rating</div>
+                </div>
+            </div>
+
+            <!-- Timer Section -->
+            <div class="glass-card timer-box entrance">
+                <p class="timer-label">Join Now - Limited Access</p>
+                <div class="timer-display">
+                    <span id="countdown">15</span>
+                    <span class="seconds">seconds</span>
+                </div>
+            </div>
+
+            <!-- CTA Button -->
+            <div class="cta-container entrance">
+                <a href="https://t.me/+0_5nohqbKQIwZTE9" class="cta-button" id="join-btn">
+                    <i class="fa-brands fa-telegram"></i>
+                    Join Telegram Channel
+                    <span class="btn-subtext">Click Here Now</span>
+                </a>
+            </div>
+
+            <!-- Trust Badges -->
+            <div class="glass-card trust-card entrance">
+                <div class="trust-item verified">
+                    <div class="trust-icon">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <span class="trust-label">Verified</span>
+                </div>
+                <div class="trust-item secure">
+                    <div class="trust-icon">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <span class="trust-label">Secure</span>
+                </div>
+                <div class="trust-item profitable">
+                    <div class="trust-icon">
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                    </div>
+                    <span class="trust-label">Profitable</span>
+                </div>
+                <div class="trust-item top-rated">
+                    <div class="trust-icon">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <span class="trust-label">Top Rated</span>
+                </div>
+            </div>
+
+            <!-- Verification Text -->
+            <p class="verification-text entrance">
+                <i class="fa-solid fa-shield-halved"></i>
+                Verified Official Channel
+            </p>
+
+        </header>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer entrance">
+        <div class="footer-content">
+            <p class="copyright">&copy; 2024 Jia Sharma. All rights reserved.</p>
+            <p class="footer-tagline">
+                <i class="fa-solid fa-cricket-bat-ball"></i>
+                Professional Cricket Analysis & Predictions
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Particle System
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const particles = [];
+        const particleCount = 50;
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.speedY = (Math.random() - 0.5) * 0.5;
+                this.opacity = Math.random() * 0.5 + 0.2;
+                this.color = this.getRandomColor();
+            }
+
+            getRandomColor() {
+                const colors = ['#FFD700', '#00f5ff', '#bf00ff', '#ff00aa', '#00ff88'];
+                return colors[Math.floor(Math.random() * colors.length)];
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = this.opacity;
+                ctx.fill();
+                ctx.globalAlpha = 1;
+            }
+        }
+
+        // Create particles
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+        }
+
+        // Draw connections
+        function drawConnections() {
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 150) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = 'rgba(255, 215, 0, 0.1)';
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        // Animation loop
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+            
+            drawConnections();
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // Countdown Timer
+        const TELEGRAM_URL = "https://t.me/+0_5nohqbKQIwZTE9";
+        const REDIRECT_TIME = 15;
+        let timeLeft = REDIRECT_TIME;
+        const countdownEl = document.getElementById('countdown');
+        const joinBtn = document.getElementById('join-btn');
+
+        const timer = setInterval(() => {
+            timeLeft--;
+            countdownEl.textContent = timeLeft;
+            
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                window.location.href = TELEGRAM_URL;
+            }
+        }, 1000);
+
+        // Animated Counter
+        function animateCounter(element, target, duration = 2000) {
+            const start = 0;
+            const increment = target / (duration / 16);
+            let current = start;
+            
+            const updateCounter = () => {
+                current += increment;
+                if (current < target) {
+                    element.textContent = Math.floor(current).toLocaleString();
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    element.textContent = target.toLocaleString();
+                }
+            };
+            
+            updateCounter();
+        }
+
+        // Start counter animation when element is in view
+        setTimeout(() => {
+            const tipsCounter = document.getElementById('tips-counter');
+            animateCounter(tipsCounter, 25892);
+        }, 1000);
+
+        // Button click handler
+        joinBtn.addEventListener('click', (e) => {
+            // Create ripple effect
+            const ripple = document.createElement('span');
+            ripple.style.position = 'absolute';
+            ripple.style.width = '20px';
+            ripple.style.height = '20px';
+            ripple.style.background = 'rgba(255, 255, 255, 0.5)';
+            ripple.style.borderRadius = '50%';
+            ripple.style.transform = 'scale(0)';
+            ripple.style.animation = 'ripple 0.6s linear';
+            ripple.style.left = e.offsetX - 10 + 'px';
+            ripple.style.top = e.offsetY - 10 + 'px';
+            
+            joinBtn.appendChild(ripple);
+            
+            setTimeout(() => ripple.remove(), 600);
+        });
+
+        // Add ripple keyframes
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(20);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
